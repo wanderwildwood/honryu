@@ -75,11 +75,15 @@ public class TorrentService extends Service {
     private static final String TAG = TorrentService.class.getSimpleName();
 
     private static final int SERVICE_STARTED_NOTIFICATION_ID = -1;
-    private static final int FOREGROUND_NOTIFY_UPDATE_DELAY = 1000; /* ms */
+    /* The notification follows the torrents at most this often: each redraw costs battery and an e-ink refresh */
+    private static final int FOREGROUND_NOTIFY_UPDATE_DELAY = 5000; /* ms */
     public static final String ACTION_SHUTDOWN = "org.proninyaroslav.libretorrent.services.TorrentService.ACTION_SHUTDOWN";
     public static final String ACTION_RESTART_FOREGROUND_NOTIFICATION = "org.proninyaroslav.libretorrent.services.TorrentService.ACTION_RESTART_FOREGROUND_NOTIFICATION";
 
     private final AtomicBoolean isAlreadyRunning = new AtomicBoolean();
+    /** The text of the notification as last put up; main thread only. */
+    @Nullable
+    private String lastShown;
     /* For the pause action button of foreground notify */
     private NotificationCompat.Builder foregroundNotify;
     private Disposable foregroundDisposable;
@@ -313,8 +317,8 @@ public class TorrentService extends Service {
                     }
                     throw new IllegalStateException("Unknown state: " + state);
                 })
+                .throttleLatest(FOREGROUND_NOTIFY_UPDATE_DELAY, TimeUnit.MILLISECONDS)
                 .observeOn(AndroidSchedulers.mainThread())
-                .delay(FOREGROUND_NOTIFY_UPDATE_DELAY, TimeUnit.MILLISECONDS)
                 .subscribe((pair) -> {
                             var stateList = pair.first;
                             var sessionStats = pair.second;
@@ -380,6 +384,7 @@ public class TorrentService extends Service {
     }
 
     private void makeForegroundNotify() {
+        lastShown = null;
         /* For starting main activity after click */
         Intent startupIntent = new Intent(getApplicationContext(), MainActivity.class);
         startupIntent.setAction(Intent.ACTION_MAIN);
@@ -423,7 +428,12 @@ public class TorrentService extends Service {
             foregroundNotify.setTicker(shuttingDownStr);
             foregroundNotify.setContentTitle(shuttingDownStr);
         } else {
-            makeDetailNotifyInboxStyle(stateList, sessionStats);
+            /* Nothing new to read: the one already up stays as it is */
+            String shown = makeDetailNotifyInboxStyle(stateList, sessionStats);
+            if (shown.equals(lastShown)) {
+                return;
+            }
+            lastShown = shown;
         }
         /* Disallow killing the service process by system */
         startForegroundNotification(foregroundNotify.build());
@@ -439,7 +449,8 @@ public class TorrentService extends Service {
         }
     }
 
-    private void makeDetailNotifyInboxStyle(List<TorrentInfo> stateList, @Nullable SessionStats sessionStats) {
+    /** Fills in the notification, and returns all the text it now shows. */
+    private String makeDetailNotifyInboxStyle(List<TorrentInfo> stateList, @Nullable SessionStats sessionStats) {
         var isNetworkOnlineText = isNetworkOnline
                 ? getString(R.string.network_online)
                 : getString(R.string.network_offline);
@@ -461,9 +472,10 @@ public class TorrentService extends Service {
             foregroundNotify.setContentTitle(title);
             foregroundNotify.setContentText(defaultContentText);
             foregroundNotify.setTicker(title);
-            return;
+            return title + '\n' + defaultContentText;
         }
         var inboxStyle = new NotificationCompat.InboxStyle();
+        var lines = new ArrayList<String>();
         var downloadingTorrents = new ArrayList<TorrentInfo>();
 
         for (var state : stateList) {
@@ -474,7 +486,7 @@ public class TorrentService extends Service {
             var code = state.stateCode;
             if (code == TorrentStateCode.DOWNLOADING) {
                 downloadingTorrents.add(state);
-                inboxStyle.addLine(getString(R.string.downloading_torrent_notify_template,
+                lines.add(getString(R.string.downloading_torrent_notify_template,
                         state.progress,
                         state.ETA >= TorrentInfo.MAX_ETA
                                 ? Utils.INFINITY_SYMBOL
@@ -483,7 +495,7 @@ public class TorrentService extends Service {
                         state.name)
                 );
             } else if (code == TorrentStateCode.SEEDING) {
-                inboxStyle.addLine(getString(R.string.seeding_torrent_notify_template,
+                lines.add(getString(R.string.seeding_torrent_notify_template,
                         getString(R.string.torrent_status_seeding),
                         Formatter.formatFileSize(this, state.uploadSpeed),
                         state.name));
@@ -496,7 +508,7 @@ public class TorrentService extends Service {
                             getString(R.string.torrent_status_downloading_metadata);
                     default -> "";
                 };
-                inboxStyle.addLine(getString(R.string.other_torrent_notify_template, stateString, state.name));
+                lines.add(getString(R.string.other_torrent_notify_template, stateString, state.name));
             }
         }
 
@@ -520,9 +532,11 @@ public class TorrentService extends Service {
         foregroundNotify.setContentText(contentText);
         foregroundNotify.setTicker(contentTitle);
 
+        lines.forEach(inboxStyle::addLine);
         inboxStyle.setBigContentTitle(defaultContentTitle);
 
         foregroundNotify.setStyle(inboxStyle);
+        return contentTitle + '\n' + contentText + '\n' + defaultContentTitle + '\n' + String.join("\n", lines);
     }
 
     private void setForegroundNotifyActions(boolean combinedPauseButton) {
