@@ -50,7 +50,10 @@ import java.util.ArrayList;
 public class TorrentNotifier {
     public static final String FOREGROUND_NOTIFY_CHAN_ID = "org.proninyaroslav.libretorrent.FOREGROUND_NOTIFY_CHAN";
     public static final String DEFAULT_NOTIFY_CHAN_ID = "org.proninyaroslav.libretorrent.DEFAULT_NOTIFY_CHAN_ID";
-    public static final String FINISH_NOTIFY_CHAN_ID = "org.proninyaroslav.libretorrent.FINISH_NOTIFY_CHAN_ID";
+    // A new id: a channel keeps the light it was made with, and the old one asked for a black light,
+    // which shows nothing and takes the light from a waiting message.
+    private static final String OLD_FINISH_NOTIFY_CHAN_ID = "org.proninyaroslav.libretorrent.FINISH_NOTIFY_CHAN_ID";
+    public static final String FINISH_NOTIFY_CHAN_ID = "org.proninyaroslav.libretorrent.FINISH_NOTIFY_CHAN_ID_2";
 
     private static final int SESSION_ERROR_NOTIFICATION_ID = 1;
     private static final int NAT_ERROR_NOTIFICATION_ID = 2;
@@ -101,9 +104,7 @@ public class TorrentNotifier {
                 appContext.getString(R.string.finished),
                 NotificationManager.IMPORTANCE_DEFAULT
         );
-        finishChan.enableLights(true);
         finishChan.enableVibration(true);
-        finishChan.setLightColor(ContextCompat.getColor(appContext, R.color.branding_color));
 
         ArrayList<NotificationChannel> channels = new ArrayList<>();
         channels.add(defaultChan);
@@ -111,6 +112,7 @@ public class TorrentNotifier {
         channels.add(finishChan);
 
         notifyManager.createNotificationChannels(channels);
+        notifyManager.deleteNotificationChannel(OLD_FINISH_NOTIFY_CHAN_ID);
     }
 
     public void makeTorrentErrorNotify(@NonNull String name, @NonNull String message) {

@@ -152,7 +152,7 @@ public class SchedulingSettingsFragment extends CustomPreferenceFragment
             pref.enableSchedulingShutdown((boolean) newValue);
 
             if ((boolean) newValue) {
-                int time = pref.schedulingStartTime();
+                int time = pref.schedulingShutdownTime();
                 if (!Scheduler.setStopAppAlarm(context, time)) {
                     showExactAlarmPermissionDialog();
                 }
