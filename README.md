@@ -1,6 +1,6 @@
 # 奔流 honryū — Torrents
 
-A BitTorrent client for an E Ink phone. Black on white, Lato, nothing that slides.
+A BitTorrent client for an E Ink phone. Black on white, the phone's own font, nothing that slides.
 
 *Honryū* is a torrent in the old sense: a rushing stream.
 
@@ -31,7 +31,7 @@ Home's switch when Home is installed, and the phone's own dark setting where it 
 **Black and white only.** Every color in the theme is black or white, so nothing arrives as
 a muddy mid-gray. Status, progress and choices are carried by shape and words.
 
-**Mudita's type and components.** Lato at [MMD](https://github.com/mudita/MMD)'s sizes;
+**Mudita's type and components.** The phone's own font at [MMD](https://github.com/mudita/MMD)'s sizes;
 switches, chips, progress bars, menus, dialogs and the bottom bar drawn the way MMD draws
 them; settings rows plain, with no rules and no icons.
 
@@ -80,7 +80,7 @@ This is *or later*, not the GPL-3.0-only these apps otherwise use. LibreTorrent 
 under "version 3 of the License, or (at your option) any later version", and that option
 was granted to everyone downstream. It is not mine to take away.
 
-libtorrent is © Arvid Norberg, BSD; libtorrent4j is © Alden Torres, MIT. Lato is © Łukasz
-Dziedzic, SIL Open Font License 1.1.
+libtorrent is © Arvid Norberg, BSD; libtorrent4j is © Alden Torres, MIT. Lato, which
+comes inside MMD, is © Łukasz Dziedzic, SIL Open Font License 1.1.
 
 Copyright © wander wildwood, and © 2016–2026 Yaroslav Pronin for the parts that are his.
