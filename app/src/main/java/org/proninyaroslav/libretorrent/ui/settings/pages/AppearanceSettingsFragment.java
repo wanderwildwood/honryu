@@ -113,6 +113,8 @@ public class AppearanceSettingsFragment extends CustomPreferenceFragment
         String keyDarkMode = getString(R.string.pref_key_dark_mode);
         SwitchPreferenceCompat darkMode = findPreference(keyDarkMode);
         if (darkMode != null) {
+            // KompaktOS decides for every app with its own dark setting; nothing to switch there.
+            darkMode.setVisible(DarkMode.INSTANCE.ownSwitch(requireContext()));
             darkMode.setChecked(DarkMode.INSTANCE.getOn());
             bindOnPreferenceChangeListener(darkMode);
         }
