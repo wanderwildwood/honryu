@@ -1,5 +1,7 @@
 # Terms
 
+Last updated 29 December 2026.
+
 Torrents is a free BitTorrent client for the Mudita Kompakt, a fork of LibreTorrent by Yaroslav
 Pronin, made by wander wildwood. Contact: email@wanderthe.dev
 
