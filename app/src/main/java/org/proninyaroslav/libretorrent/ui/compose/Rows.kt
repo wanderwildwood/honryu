@@ -3,6 +3,7 @@ package org.proninyaroslav.libretorrent.ui.compose
 import android.text.TextUtils
 import android.text.format.DateUtils
 import android.text.format.Formatter
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -16,17 +17,16 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.snapshotFlow
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -34,6 +34,10 @@ import androidx.compose.ui.platform.ComposeView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.toggleableState
+import androidx.compose.ui.state.ToggleableState
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -45,6 +49,10 @@ import com.mudita.mmd.components.menus.DropdownMenuItemMMD
 import com.mudita.mmd.components.menus.DropdownMenuMMD
 import com.mudita.mmd.components.progress_indicator.LinearProgressIndicatorMMD
 import com.mudita.mmd.components.text.TextMMD
+import java.text.DateFormat
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 import org.proninyaroslav.libretorrent.R
 import org.proninyaroslav.libretorrent.core.logger.LogEntry
 import org.proninyaroslav.libretorrent.core.model.data.PeerInfo
@@ -58,10 +66,6 @@ import org.proninyaroslav.libretorrent.ui.detailtorrent.pages.peers.PeerItem
 import org.proninyaroslav.libretorrent.ui.feeditems.FeedItemsListItem
 import org.proninyaroslav.libretorrent.ui.feeds.FeedChannelItem
 import org.proninyaroslav.libretorrent.ui.home.TorrentListItem
-import java.text.DateFormat
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 // The rows of Torrents' lists, drawn as the XML rows they replace were: the same lines in the
 // same places, in MMD's type.
@@ -477,6 +481,7 @@ private fun FileRow(
                 CheckboxMMD(
                     checked = item.priority.type != FilePriority.Type.IGNORE,
                     onCheckedChange = { onChecked.onRowChecked(item, it) },
+                    modifier = Modifier.semantics { contentDescription = item.name; toggleableState = ToggleableState(item.priority.type != FilePriority.Type.IGNORE) },
                 )
             }
         }
