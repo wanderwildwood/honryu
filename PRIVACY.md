@@ -1,5 +1,7 @@
 # Privacy
 
+Last updated 29 December 2026.
+
 Torrents is a BitTorrent client, so the one thing worth knowing is built into what it does:
 it trades pieces of files directly with strangers' phones and computers.
 
@@ -89,3 +91,13 @@ Since Torrents keeps what it stores only on your phone, you can exercise most of
 
 Torrents connects to each torrent's peers and trackers, the public DHT network and the sites of the links and feeds you add. They are separate from this app and from its developer, and what they receive is covered by their own privacy policies; ask them about what they hold.
 <!-- /shared-about privacy section -->
+
+<!-- shared-about legal section -->
+## Legal basis (EU / EEA and UK)
+
+The app gives the developer no personal data, so the developer needs no legal basis for it under the GDPR. What the app does on this phone, it does for you and for your own use. When it contacts a service or a server, it does so to provide a feature you use (Article 6(1)(b) GDPR).
+
+## How long data is kept
+
+What the app keeps on this phone stays until you delete it, clear the app's data in Android's settings or uninstall the app. Anything saved, shared or synced outside the app stays there until it is removed there. How long a service or a server keeps a request is set by whoever runs it.
+<!-- /shared-about legal section -->

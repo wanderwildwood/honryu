@@ -61,12 +61,16 @@ private fun AboutContent(onDismiss: () -> Unit) {
         sections = listOf(
             AboutSection(null, stringResource(R.string.honryu_about_what)),
             AboutSection(stringResource(R.string.honryu_about_privacy_title), stringResource(R.string.honryu_about_privacy)),
+            AboutSection(null, stringResource(R.string.legal_updated)),
             AboutSection(stringResource(R.string.privacy_who_title), stringResource(R.string.privacy_who)),
             AboutSection(stringResource(R.string.privacy_contact_title), stringResource(R.string.privacy_contact)),
             AboutSection(stringResource(R.string.privacy_rights_title), stringResource(R.string.privacy_rights)),
+            AboutSection(stringResource(R.string.privacy_basis_title), stringResource(R.string.privacy_basis)),
+            AboutSection(null, stringResource(R.string.privacy_kept)),
             AboutSection(stringResource(R.string.honryu_about_terms_title), stringResource(R.string.honryu_about_terms)),
             AboutSection(null, stringResource(R.string.honryu_about_licence)),
             AboutSection(null, stringResource(R.string.honryu_about_after)),
+            AboutSection(null, stringResource(R.string.legal_updated)),
         ),
         sourceUrl = SOURCE_URL,
     )
