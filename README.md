@@ -1,59 +1,35 @@
-# 奔流 honryū — Torrents
+<img src="screenshots/icon-512.png" width="96" alt="">
 
-A BitTorrent client for an E Ink phone. Black on white, the phone's own font, nothing that slides.
+# Torrents
 
-*Honryū* is a torrent in the old sense: a rushing stream.
-
-Built for the [Mudita Kompakt](https://mudita.com/products/kompakt/), whose 4.3" panel has
-sixteen grays and a slow redraw.
-
-## Screenshots
+A BitTorrent client in black and white, with nothing that slides. For the [Mudita Kompakt](https://mudita.com/products/kompakt/) and other E Ink devices with Android 9 or later.
 
 | | | | |
 |---|---|---|---|
 | ![Torrents](screenshots/1-torrents.png) | ![Adding a torrent](screenshots/2-add.png) | ![Details](screenshots/3-details.png) | ![Settings](screenshots/4-settings.png) |
 
-## What it is
+## Features
 
-Yaroslav Pronin's [LibreTorrent](https://gitlab.com/proninyaroslav/libretorrent), dressed
-for E Ink. Everything that makes it a good client is his and unchanged: magnet links and
-`.torrent` files, choosing which files to fetch, sequential download, RSS feeds, a scheduler,
-speed limits, a proxy with a kill switch, and making torrents of your own.
+- **Add torrents:** from magnet links or `.torrent` files, and choose which files to fetch.
+- **Order and timing:** sequential download, a scheduler and speed limits.
+- **Feeds:** follow RSS feeds.
+- **Proxy:** set one, with a kill switch.
+- **Make your own:** create torrents from your files.
+- **E Ink look:** black on white or white on black, with no shadows, ripples or slides.
 
-What is mine is how it looks on this screen.
+Everything it does, in detail: [the guide](docs/GUIDE.md).
 
-## What changed for E Ink
+## Good to know
 
-**One Dark mode switch.** The light, dark, black and dynamic-color themes are gone. Black on
-white is the default; the Dark mode switch in Settings turns the app white on black. It follows
-Home's switch when Home is installed, and the phone's own dark setting where it has one.
+- Everyone else in a torrent can see your internet address. To hide it, use a VPN, or set a proxy and turn on **Require proxy for all connections**.
 
-**Black and white only.** Every color in the theme is black or white, so nothing arrives as
-a muddy mid-gray. Status, progress and choices are carried by shape and words.
+## Install
 
-**Mudita's type and components.** The phone's own font at [MMD](https://github.com/mudita/MMD)'s sizes;
-switches, chips, progress bars, menus, dialogs and the bottom bar drawn the way MMD draws
-them; settings rows plain, with no rules and no icons.
+Download [honryu.apk](https://github.com/wanderwildwood/honryu/releases/latest/download/honryu.apk) and open it on the phone. For updates, use [InkWell](https://github.com/kongeskog/inkwell) or [Obtainium](https://github.com/ImranR98/Obtainium). Updates keep your torrents, and it installs beside LibreTorrent.
 
-**No shadows, ripples, dimming or slides.** On E Ink each of those is a smear. Dialogs and
-menus carry a black rim instead, and pages change at once.
+## Privacy
 
-**Back closes the side drawer** before it leaves the page.
-
-## Getting it, and keeping it
-
-Download <https://github.com/wanderwildwood/honryu/releases/latest/download/honryu.apk> and
-sideload it. That address always points at the newest release, and every release publishes a
-`.sha256` beside the APK.
-
-For updates, add this repository to [Obtainium](https://github.com/ImranR98/Obtainium):
-
-    https://github.com/wanderwildwood/honryu
-
-**The application id is settled** — updates install over what you have, keeping your
-torrents. It installs beside LibreTorrent rather than over it.
-
-Questions, ideas, or just saying hello: the wander the dev Discord, <https://discord.gg/UMW8yJg7dQ>
+No account and no analytics. The trackers and the public DHT network learn what you are downloading, and links and RSS feeds you add are fetched from their sites. The full list is in the [privacy policy](PRIVACY.md).
 
 ## Building
 
@@ -61,26 +37,10 @@ Questions, ideas, or just saying hello: the wander the dev Discord, <https://dis
 ./gradlew assembleBaseRelease
 ```
 
-A release is signed by a keystore in `signing/`, which is not in this repository. Without it
-the release APK builds **unsigned** and will not install anywhere — there is no fallback key
-by design.
+Without a signing key of your own in `signing/`, the APK comes out unsigned.
 
-## Privacy
+## Credits and license
 
-See [PRIVACY.md](PRIVACY.md). In short: the other people in a torrent see your internet
-address, and nothing else is sent anywhere. With a proxy set, links and RSS feeds go through it
-too, and with **Require proxy for all connections** on they are never fetched around it (through
-a SOCKS proxy they are then not fetched at all).
+A fork of [LibreTorrent](https://gitlab.com/proninyaroslav/libretorrent) by Yaroslav Pronin, whose client this is. libtorrent by Arvid Norberg (BSD), libtorrent4j by Alden Torres (MIT), Lato by Łukasz Dziedzic (SIL Open Font License 1.1), inside Mudita's [MMD](https://github.com/mudita/MMD).
 
-## License
-
-**GNU General Public License v3.0 or later.** See [LICENSE.md](LICENSE.md).
-
-This is *or later*, not the GPL-3.0-only these apps otherwise use. LibreTorrent is published
-under "version 3 of the License, or (at your option) any later version", and that option
-was granted to everyone downstream. It is not mine to take away.
-
-libtorrent is © Arvid Norberg, BSD; libtorrent4j is © Alden Torres, MIT. Lato, which
-comes inside MMD, is © Łukasz Dziedzic, SIL Open Font License 1.1.
-
-Copyright © wander wildwood, and © 2016–2026 Yaroslav Pronin for the parts that are his.
+[GPL-3.0-or-later](LICENSE.md), as LibreTorrent is. Questions and ideas: [Discord](https://discord.gg/UMW8yJg7dQ).
